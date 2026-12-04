@@ -17,8 +17,9 @@ quedan solo como historia; **no se integran por separado**.
 | 2.ª · ¿Qué sigue?, Sombras, El diferente, Unir puntos | | Probada el 15/11: se ve bien, pero demasiado básica; **no aprobada**. |
 | 3.ª · Repasar | | Probada el 15/11: se ve bien, pero demasiado básica; **no aprobada**. |
 | 4.ª · Dibujos por partes y ¿Quién es? | | Funciona, pero sigue siendo fácil; **no aprobada**. |
-| 5.ª · Retos (Detective, Dos reglas, ¿Qué cambió?) | Niveles avanzados | **Pendiente de probarlos con Amaia**. |
-| **Versión única** · todas + D-038 + capa común | | **Commit `1821923`** (capa común de `4dd3a80`); el enlace, en `LEEME.md` («Versión única con la capa común»). **Pendiente de la prueba en el iPhone.** No publicar. Sustituye a `d0c9df5`. |
+| 5.ª · Retos (Detective, Dos reglas, ¿Qué cambió?) | Niveles avanzados | Publicados con la versión única (16/11); **pendiente de probarlos con Amaia**. |
+| **6.ª · Problemas** (Contar avanzado: dos pasos, repartir, grupos, ¿falta o sobra?) | 4 tipos × 4 niveles, ayudas solo con la 💡 | **Nueva (04/12/2026), sin aprobar.** Copia aislada; commit y enlace en `LEEME.md` («6.ª entrega»). No integrar hasta que la propietaria la apruebe. |
+| **Versión única** · todas + D-038 + capa común | | **Commit `1821923`** (capa común de `4dd3a80`); **publicada** por `avatar-creador` el 16/11 (`main` `bd8dcbb`). El enlace, en `LEEME.md` («Versión única con la capa común»). **Pendiente de la prueba en el iPhone.** No publicar. Sustituye a `d0c9df5`. |
 
 Cuando la propietaria apruebe, se puede integrar **todo** o **solo lo aprobado** (ver «Si solo se aprueba una parte»).
 
@@ -44,8 +45,10 @@ Después, en la carpeta `docs/propuestas/pensar-2026-11-04/`, en este orden y an
 | 10 | `quien.js` | ¿Quién es? (menú Pensar) |
 | 11 | `retos.css` | estilos de los Retos |
 | 12 | `retos.js` | Retos (menú Pensar) |
-| 13 | `lectura-pensar.css` | lo **propio de Pensar** en la norma: mensajes grandes con altavoz, tamaños que la capa común no cubre, menús de Pensar y Pintar en horizontal, ajustes del iPhone pequeño |
-| 14 | `lectura-pensar.js` | lo **propio de Pensar**: mensajes en pasos y voz al tocar mensajes (como el 🗣️) y títulos |
+| 13 | `problemas.css` | estilos de Problemas (6.ª entrega; **solo si se aprueba**) |
+| 14 | `problemas.js` | Problemas: Contar avanzado (menú Pensar, 6.ª entrega; **solo si se aprueba**) |
+| 15 | `lectura-pensar.css` | lo **propio de Pensar** en la norma: mensajes grandes con altavoz, tamaños que la capa común no cubre, menús de Pensar y Pintar en horizontal, ajustes del iPhone pequeño |
+| 16 | `lectura-pensar.js` | lo **propio de Pensar**: mensajes en pasos y voz al tocar mensajes (como el 🗣️) y títulos |
 
 - **La capa común va la primera** (después de `logros.js`). **`lectura-pensar.css` y `lectura-pensar.js` van los
   últimos**, porque ajustan lo que dejan los demás.
@@ -60,7 +63,10 @@ Después, en la carpeta `docs/propuestas/pensar-2026-11-04/`, en este orden y an
   `lectura-pensar.css` y `lectura-pensar.js`. Lo propio de Pensar funciona solo: lo que no encuentra en la página, no lo
   toca.
 - Para añadir el resto, se suma cada archivo en el orden de la tabla. `repasar.js` necesita `figuras.js` y `pensar2.js`;
-  `etapas.js` y `quien.js` necesitan `pensar2.js`; `retos.js` necesita `etapas.css`.
+  `etapas.js` y `quien.js` necesitan `pensar2.js`; `retos.js` necesita `etapas.css`; `problemas.js` necesita `pensar.js`,
+  `dibujos.js` y `retos.css`.
+- **Solo la 6.ª entrega (Problemas), sobre lo ya publicado:** añadir `problemas.css` y `problemas.js` justo después de
+  `retos.js` (antes de `lectura-pensar.*`), en la página y en la lista para jugar sin conexión. No cambia ningún otro archivo.
 
 ## Cómo hacerlo con el generador de `avatar-creador`
 
@@ -70,7 +76,8 @@ Después, en la carpeta `docs/propuestas/pensar-2026-11-04/`, en este orden y an
 1. Unir `juegos-pensar` hasta el commit de la versión única. Solo cambia la carpeta `docs/propuestas/pensar-2026-11-04/`.
 2. Ampliar la lista del generador con los archivos aprobados, en el orden de la tabla. Con todo:
    `['pensar.css', 'dibujos.js', 'pensar.js', 'figuras.js', 'pensar2.js', 'repasar.js', 'etapas.css', 'ilustraciones.js',
-   'etapas.js', 'quien.js', 'retos.css', 'retos.js', 'lectura-pensar.css', 'lectura-pensar.js']`, con `--con-lectura`
+   'etapas.js', 'quien.js', 'retos.css', 'retos.js', 'problemas.css', 'problemas.js', 'lectura-pensar.css', 'lectura-pensar.js']`
+   (`problemas.*`, solo cuando se apruebe la 6.ª entrega), con `--con-lectura`
    para la capa común.
    - Los `.css` van como hoja de estilos (`<link rel="stylesheet">`) y los `.js` como script.
    - Todos van en la página y en lo básico sin conexión.
@@ -113,7 +120,8 @@ comprobar antes el modo avión (13/13 con todo, también la capa común).
   - `lv_sigue2`, `lv_sombras2`, `lv_distinto2`, `lv_puntos`;
   - `lv_repasar`;
   - `lv_etapas` (incluye lo que está a medias) y `lv_quien`;
-  - `lv_retos`.
+  - `lv_retos`;
+  - `lv_problemas` (6.ª entrega).
 - **Solo se leen** las antiguas `lv_contar`, `lv_sigue`, `lv_sombras` y `lv_distinto`, para no empezar por lo fácil.
 - **Ninguna clave se borra ni se cambia.**
 - Los dibujos de Unir puntos, Repasar y Dibujos por partes se guardan con el «Guardar» de Pintar (`gal`).
@@ -126,7 +134,7 @@ comprobar antes el modo avión (13/13 con todo, también la capa común).
 
 - Las pantallas nuevas se añaden antes de `#logros`.
 - Los botones nuevos van al final del menú Pintar (`#m-paint .menu`).
-- Pensar cambia los botones de `#m-think` y añade «¿Quién es?» y «Retos» al final. En horizontal, el menú Pensar se
-  coloca en 4 columnas para que se vean los 7 juegos.
+- Pensar cambia los botones de `#m-think` y añade «¿Quién es?», «Retos» y (6.ª entrega) «Problemas» al final. En
+  horizontal, el menú Pensar se coloca en 4 columnas: los 8 juegos en 2 filas.
 - No tocan Mi Mundo, Vestir, la muñeca, logros ni `progreso.js`.
 - Envuelven `onShow.paint` (sin cambiar lo que hace con las demás láminas).

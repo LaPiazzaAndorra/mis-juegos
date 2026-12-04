@@ -22,6 +22,8 @@ ni modifiques los archivos en los que esté trabajando el otro chat.»
 | 15/11/2026, 10:20 | La propietaria, antes de integrar la 5.ª: aplicar la **norma de lectura de Amaia** (MAYÚSCULAS, letra grande, frases cortas, apoyo visual o de voz) y agrandar las preguntas de «Tú preguntas» en horizontal, **sin cambiar la dificultad** | Aplicada en los Retos (commit `ddbe50c`; ver «Norma de lectura» abajo). Probada en Chromium; **pendiente de la prueba en el iPhone**. |
 | 15/11/2026, 17:25 | La propietaria: aplicar la **norma de lectura a todas las entregas** (Contar, Memoria, ¿Qué sigue?, Sombras, El diferente, Unir puntos, Repasar, Dibujos por partes, ¿Quién es?), dividir en pasos en vez de un máximo rígido de palabras, comprobar ambas orientaciones del iPhone y dejar **una única versión de prueba** | **Versión única** `d0c9df5` con todo adaptado (`lectura.css` y `lectura.js`; ver «Norma de lectura en todas las entregas»). Probada en Chromium; **pendiente de la prueba en el iPhone**. La aprobación de los Retos sigue pendiente de probarlos con Amaia. |
 | 16/11/2026, 06:03 | La propietaria autoriza **integrar la capa común de lectura** de `avatar-creador` `f3005ce` sin cambios (integrada la de `4dd3a80`, que corrige su bucle), quitar lo duplicado, adaptar los textos a **D-038** (botones con verbo, sin «·», números en cifra, contraste de 4,5:1) sin tocar lógica, dificultad, respuestas ni datos, y **comprobar si la capa bloquea el salón** | **Versión única con la capa común** (ver abajo) y diagnóstico del salón en `SALON_Y_LECTURA.md`. Probada en Chromium; **pendiente de la prueba en el iPhone**. |
+| 16/11/2026 | `avatar-creador` publica en `main` la versión integrada (`bd8dcbb`; después `90f78b8`, D-040, que comprueba cada archivo con su huella). La propietaria confirma en su iPhone (04/12) que ya salen los juegos nuevos | Publicado (lo publica solo `avatar-creador`). |
+| 04/12/2026, 08:56 | La propietaria pide **Contar avanzado**: problemas de dos pasos, repartir por igual, formar grupos y cuánto falta o sobra; retos variados que exijan pensar, niveles avanzados accesibles directamente y **ayudas solo cuando las pida**; norma de lectura; copia aislada, sin publicar ni cambiar las recompensas | **6.ª entrega: «Problemas»** (ver abajo). Probada en Chromium; **pendiente de probarla con Amaia en el iPhone**. |
 | Al integrar | Pasar Contar y Memoria al juego (`index.html`, generador de publicación, versión de `sw.js`) | Lo coordina la propietaria. |
 
 ## De dónde parte
@@ -363,6 +365,80 @@ negro uniforme de 10 px, sin rellenos, sombras ni texturas:
 4. Lo ideal es entregarlas como **trazados vectoriales (SVG)**, una capa por parte; una imagen en píxeles habría que
    convertirla a trazos.
 
+## 6.ª entrega (04/12/2026): Problemas (Contar avanzado)
+
+Pedido de la propietaria (04/12/2026, 08:56): «Continúa con Contar avanzado: problemas de dos pasos, repartir por igual,
+formar grupos y calcular cuánto falta o sobra. Amaia resuelve rápido: quiero retos variados que exijan pensar, con
+niveles avanzados accesibles directamente y ayudas solo cuando las pida. Mantén los textos en MAYÚSCULAS, fáciles de
+leer, con apoyo visual y voz. Prepara una copia aislada para probar, sin publicar ni cambiar las recompensas.»
+
+**Pensar → PROBLEMAS** (botón nuevo, al final del menú). Como en Retos, se elige el tipo y el nivel (1–4) directamente,
+sin pasar por los fáciles, y el juego recuerda el último tipo y el nivel de cada uno. Archivos nuevos: `problemas.js` y
+`problemas.css` (no cambia ningún otro juego).
+
+### Cómo es cada problema
+
+- **La historia en tarjetas:** cada paso es una tarjeta con su **número en cifra**, su dibujo y una palabra corta
+  (HAY, LLEGAN, SE VAN, PLATOS, EN CADA CAJA…). Los cambios van en verde (+5) o en rojo (−3); lo que se pregunta, con «?».
+  Tocar una tarjeta lee ese paso; tocar el mensaje lee el problema entero.
+- **Responder:** 4 números. **Entre las opciones está siempre el error típico** de ese problema (quedarse en el primer
+  paso, olvidar lo que sobra, contar los de un grupo en vez de los grupos, olvidar que cada uno quiere 2…), para que no
+  se acierte «a ojo». En ¿Falta o sobra?, primero «SOBRAN» o «FALTAN» (con dibujo) y luego cuántos.
+- **Ayudas solo si las pide:** un error **no da ninguna pista** ni quita nada: tacha esa opción y dice «Ese no. Piensa
+  otra vez». Al segundo error solo **ofrece** la 💡 (la hace parpadear). La 💡 ayuda en 3 escalones, cada vez más
+  concretos: 1) qué mirar primero (resalta tarjetas); 2) el resultado del primer paso (sale en un círculo entre las
+  tarjetas); 3) la mesa con los dibujos para contar, repartir o agrupar tocando.
+- **Al acertar:** +1 ⭐ por problema (como un acierto en los demás juegos; si tiene dos preguntas, una sola ⭐), la
+  solución en cuentas cortas (`7 − 3 = 4`, `4 + 5 = 9`) y «JUGAR OTRO». Sin logros nuevos.
+- **Propone, no impone:** tras 3 seguidos sin ayuda ni errores, resalta el nivel siguiente y lo dice; el nivel solo
+  cambia si ella lo toca.
+- Sin cronómetro ni castigos. Todos los números, hasta 20.
+
+### Qué habilidad y dificultad añade cada nivel
+
+| Tipo | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| **Dos pasos** | dos cambios seguidos, hasta 10 (hay 7, se van 3, llegan 5) | lo mismo hasta 20 | **al revés:** ¿cuántos había al principio? (hay que deshacer los pasos) | **comparar y juntar:** el gatito tiene 6; el osito, 3 más; ¿cuántos entre los dos? |
+| **Repartir** | repartir **tocando** en 2–3 platos (mesa abierta) | repartir con **resto**: ¿cuántos en cada plato? y ¿cuántos sobran? | **de cabeza**, hasta 20 y 5 platos (la mesa solo con la 💡) | **al revés:** 3 platos con 4 y sobran 2, ¿cuántos había? |
+| **Hacer grupos** | hacer grupos **tocando** (cada grupo de un color): ¿cuántos grupos? | con **resto**: ¿cuántos grupos? y ¿cuántos sobran? | **cajas cerradas:** 4 cajas con 3; ¿cuántos en total? (suma repetida) | **¿cuántas cajas hacen falta?** (lo que sobra también necesita caja) |
+| **¿Falta o sobra?** | **emparejar** uno a uno (ositos y helados, mesa abierta) | sin emparejar, hasta 20 | **2 para cada uno:** primero cuántas hacen falta | **platos llenos:** 3 platos con 4; tenemos 10 |
+
+En Repartir y Hacer grupos (niveles 1 y 2) y en ¿Falta o sobra? (nivel 1) la mesa con los dibujos está abierta desde
+el principio para hacerlo tocando; en los demás se piensa de cabeza y la mesa solo sale con la 💡. En Repartir, tocar un plato siempre pone uno
+más; «OTRA VEZ» lo recoge todo.
+
+### Norma de lectura (D-038)
+
+Lo que se lee, en MAYÚSCULAS y corto («¿CUÁNTAS HAY AL FINAL?», «ESE NO. PIENSA OTRA VEZ.»), con letra de 16 px o más
+(las preguntas, 22–30 px) y números en cifra. Todo tiene dibujo al lado y se oye al tocarlo. Si las tarjetas no caben en
+una fila, pasan a dos (la letra no se reduce); en horizontal, historia y mesa a la izquierda y respuestas a la derecha.
+Los nombres de las tarjetas son cortos para que quepan enteros (por eso ¿Falta o sobra? usa ositos, gatitos, fresas y
+helados).
+
+### Datos
+
+Clave nueva **`lv_problemas`** (`{v:1, ultimo, L:{pasos, repartir, grupos, falta}, hechos:{…}}`), con el prefijo `lv_`
+que ya guarda «Guardar / Recuperar mi progreso». Si llega con valores raros, se corrige al leerla. No cambia ninguna otra
+clave (las estrellas solo suman).
+
+### Pruebas
+
+`prueba-problemas.js` (49/49): 16.000 problemas generados (la respuesta es la que dicen las tarjetas, nada pasa
+de 20, el error típico siempre entre las opciones); errores sin pistas; los 3 escalones de la 💡; repartir y agrupar
+tocando; dos preguntas con una sola ⭐; propuesta de nivel; datos; y que todo cabe y se toca bien (44 px o más) en el
+iPhone pequeño (375 × 667), el iPhone en vertical y en horizontal y el iPad, más 160 problemas al azar en el iPhone
+pequeño sin ninguna palabra cortada. La prueba de lectura incluye ya las pantallas de Problemas. No se ha probado en un
+iPhone de verdad ni con Amaia.
+
+### Cómo probarla en el iPhone
+
+Enlace fijo: en el commit siguiente (abajo, en «Cómo probarla en el iPhone»).
+1. **Pensar → PROBLEMAS** → elegir un tipo y un nivel alto directamente (por ejemplo, Dos pasos, nivel 3).
+2. Equivocarse a propósito: no debe dar ninguna pista; a la segunda, la 💡 parpadea.
+3. Tocar la 💡 tres veces: qué mirar → el primer resultado → los dibujos.
+4. Repartir y Hacer grupos en el nivel 1: hacerlo tocando. ¿Falta o sobra?: SOBRAN/FALTAN y luego cuántos.
+5. Salir y volver: recuerda el último tipo y el nivel.
+
 ## Versión única con la capa común de lectura (16/11/2026)
 
 Pedido de la propietaria (16/11/2026, 06:03), resumido:
@@ -545,6 +621,7 @@ En vertical, las preguntas van en 3 columnas, y el mensaje y los botones en una 
   «Mis dibujos» (`gal`).
 - 5.ª entrega: **`lv_retos`** (`{v:1, ultimo, L:{detective, tabla, escena}, hechos:{…}}`: el último reto, el nivel elegido en
   cada uno y cuántos ha resuelto). Si llega con valores raros, se corrigen al leerla.
+- 6.ª entrega: **`lv_problemas`** (`{v:1, ultimo, L:{pasos, repartir, grupos, falta}, hechos:{…}}`), igual que `lv_retos`.
 - Ninguna otra clave cambia: estrellas (solo suman), dibujos, Heladería, personaje, escenas, logros, voz y sonido.
 
 ## Pruebas (Chromium; iPhone e iPad simulados, app instalada y hoja de compartir simuladas)
@@ -557,7 +634,8 @@ node docs/propuestas/pensar-2026-11-04/prueba-pensar2.js         # 35 comprobaci
 node docs/propuestas/pensar-2026-11-04/prueba-repasar.js        # 28 comprobaciones (3.ª entrega)
 node docs/propuestas/pensar-2026-11-04/prueba-etapas.js         # 39 comprobaciones (4.ª entrega: Dibujos por partes)
 node docs/propuestas/pensar-2026-11-04/prueba-quien.js          # 22 comprobaciones (4.ª entrega: ¿Quién es?)
-node docs/propuestas/pensar-2026-11-04/prueba-lectura.js        # 37 comprobaciones (norma D-038 + capa común, 5 pantallas, contraste, sin bucles)
+node docs/propuestas/pensar-2026-11-04/prueba-lectura.js        # 37 comprobaciones (norma D-038 + capa común, 5 pantallas, contraste, sin bucles; también Problemas)
+node docs/propuestas/pensar-2026-11-04/prueba-problemas.js      # 49 comprobaciones (6.ª entrega: Problemas)
 node docs/propuestas/pensar-2026-11-04/prueba-retos.js          # 68 comprobaciones (5.ª entrega: Retos, con la norma de lectura)
 node docs/propuestas/pensar-2026-11-04/prueba-sin-conexion.js    # 13 comprobaciones (modo avión, simulación de publicación)
 ```
@@ -764,6 +842,8 @@ Enlace fijo de la 4.ª entrega (commit `5a7a226`): <https://raw.githack.com/LaPi
 
 ## Pendiente (decide la propietaria)
 
+- **6.ª entrega (Problemas):** probarla con Amaia en el iPhone: ¿le cuestan los niveles 3 y 4? ¿pide la 💡? ¿hace falta
+  un nivel 5 (números más grandes, tres pasos)? Después, decidir si se publica.
 - **5.ª entrega:** probar los tres retos con Amaia y decidir el siguiente paso (Contar avanzado, más retos y dibujos más ricos).
 - **4.ª entrega:** revisar los tres ejemplos y ¿Quién es?. Si la dirección es buena, ampliar el catálogo con más dibujos
   por partes (otros animales, personajes, vehículos y escenas) y llevar la misma idea (descubrir reglas, recordar y

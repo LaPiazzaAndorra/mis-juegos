@@ -14,7 +14,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parents[2]
 CARPETA = 'docs/propuestas/pensar-2026-11-04/'
-PENSAR = ['pensar.css', 'dibujos.js', 'pensar.js', 'figuras.js', 'pensar2.js', 'repasar.js', 'etapas.css', 'ilustraciones.js', 'etapas.js', 'quien.js', 'retos.css', 'retos.js', 'lectura-pensar.css', 'lectura-pensar.js']
+PENSAR = ['pensar.css', 'dibujos.js', 'pensar.js', 'figuras.js', 'pensar2.js', 'repasar.js', 'etapas.css', 'ilustraciones.js', 'etapas.js', 'quien.js', 'retos.css', 'retos.js', 'problemas.css', 'problemas.js', 'lectura-pensar.css', 'lectura-pensar.js']
 GEN = RAIZ / 'herramientas' / 'publicar' / 'preparar_publicacion.py'
 # capa común de lectura (D-038, de avatar-creador, sin cambios): va antes de Pensar (en la publicación, --con-lectura)
 COMUN = 'docs/propuestas/lectura-2026-11-17/'; LECTURA = ['lectura.css', 'lectura.js']

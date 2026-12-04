@@ -27,6 +27,8 @@ const INIT = () => { window.__voz = []; const mm = window.matchMedia.bind(window
   window.SpeechSynthesisUtterance = function (t) { this.text = t; }; };
 const clic = (p, s) => p.click(s, { force: true }).catch(() => {});
 const sinIntro = async p => { if (await p.$('section.screen.on .pnIntro:not([hidden]) .pnNo')) { await clic(p, 'section.screen.on .pnIntro:not([hidden]) .pnNo'); await p.waitForTimeout(500); } };
+const prob = (t, L) => p => p.evaluate(([t, L]) => { const o = PROBLEMAS.leer(); o.L[t] = L; localStorage.setItem('lv_problemas', JSON.stringify(o)); PROBLEMAS.pb.tipo = t; go('pbJuego'); }, [t, L]);
+const pistas = n => async p => { for (let i = 0; i < n; i++) await clic(p, '#pbPista'); await p.waitForTimeout(500); };
 const retos = (r, L, s) => p => p.evaluate(([r, L, s]) => { const o = RETOS.leer(); o.L[r] = L; localStorage.setItem('lv_retos', JSON.stringify(o)); go(s); }, [r, L, s]);
 // cada momento: [nombre, cómo llegar]
 const MOMENTOS = [
@@ -56,6 +58,15 @@ const MOMENTOS = [
   ['Retos: tú preguntas', retos('detective', 2, 'rDet')],
   ['Retos: dos reglas', retos('tabla', 2, 'rTab')],
   ['Retos: ¿qué cambió?', retos('escena', 2, 'rEsc')],
+  ['Problemas: lista', p => p.evaluate(() => go('problemas'))],
+  ['Problemas: dos pasos al revés', prob('pasos', 2)],
+  ['Problemas: dos pasos con las 3 pistas', pistas(3)],
+  ['Problemas: repartir tocando', prob('repartir', 1)],
+  ['Problemas: hacer grupos', prob('grupos', 0)],
+  ['Problemas: ¿cuántas cajas? con las pistas', async p => { await prob('grupos', 3)(p); await p.waitForTimeout(500); await pistas(3)(p); }],
+  ['Problemas: ¿falta o sobra? emparejar', prob('falta', 0)],
+  ['Problemas: platos llenos con las pistas', async p => { await prob('falta', 3)(p); await p.waitForTimeout(500); await pistas(3)(p); }],
+  ['Problemas: resuelto', async p => { await prob('repartir', 3)(p); await p.waitForTimeout(500); await p.evaluate(() => { const r = PROBLEMAS.pb.caso.partes[0].resp; [...document.querySelectorAll('#pbOpts .pbOpt')].find(b => b.textContent.trim() === String(r)).click(); }); await p.waitForTimeout(700); }],
 ];
 // el mismo criterio que la prueba de la capa común (docs/propuestas/lectura-2026-11-17/prueba-lectura.js, copiado sin cambios):
 // texto cortado, con «…», fuera de la pantalla, de menos de 16 px o con contraste de menos de 4,5:1 sobre su fondo liso
@@ -122,7 +133,7 @@ function medir() {   // se ejecuta en la página
       m.textos.filter(x => x.t).forEach(x => { if (x.px < 22 || !x.voz) fallos.mensajes.push(`${nombre}: «${x.t.slice(0, 30)}» ${x.px}px voz:${x.voz}`); });
       if (dn.startsWith('iPhone')) await p.screenshot({ path: path.join(OUT, `${dn.replace(/ /g, '-')}-${nombre.replace(/[^a-z0-9áéíóúñ]+/gi, '-')}.png`.toLowerCase()) });
     }
-    ok(`${dn}: todo el texto visible en MAYÚSCULAS (${MOMENTOS.length} momentos de los 10 juegos; en el menú Pintar, sus 3 botones)`, !fallos.mayus.length, fallos.mayus.slice(0, 3).join(' || '));
+    ok(`${dn}: todo el texto visible en MAYÚSCULAS (${MOMENTOS.length} momentos de los 11 juegos; en el menú Pintar, sus 3 botones)`, !fallos.mayus.length, fallos.mayus.slice(0, 3).join(' || '));
     ok(`${dn}: ninguna letra por debajo de 16 px`, !fallos.letra.length, fallos.letra.slice(0, 3).join(' || '));
     ok(`${dn}: mensajes a 22 px o más y con voz al tocarlos`, !fallos.mensajes.length, fallos.mensajes.slice(0, 3).join(' || '));
     ok(`${dn}: todo cabe (nada fuera, encima de otra cosa ni cortado con «…»)`, !fallos.cabe.length, fallos.cabe.slice(0, 3).join(' || '));
@@ -131,9 +142,9 @@ function medir() {   // se ejecuta en la página
     if (dn === 'iPhone vertical') {
       // sin bucles: con la pantalla quieta, nada cambia en la página (la capa de f3005ce hacía unos 60 cambios por segundo)
       const quietos = [];
-      for (const ir of [() => go('contar'), () => go('quien'), () => go('etapa', 'buho:pu'), () => go('rTab')]) { await p.evaluate(ir); await p.waitForTimeout(1500);
+      for (const ir of [() => go('contar'), () => go('quien'), () => go('etapa', 'buho:pu'), () => go('rTab'), () => { PROBLEMAS.pb.tipo = 'pasos'; go('pbJuego'); }]) { await p.evaluate(ir); await p.waitForTimeout(quietos.length ? 1500 : 5000);   // la primera, después de que acabe el confeti del último momento
         quietos.push(await p.evaluate(() => new Promise(r => { let n = 0; const o = new MutationObserver(ms => { n += ms.length; }); o.observe(document.body, { subtree: true, attributes: true, childList: true, characterData: true }); setTimeout(() => { o.disconnect(); r(n); }, 2000); }))); }
-      ok('Sin bucles: con la pantalla quieta no cambia nada en 2 s (Contar, ¿Quién es?, Dibujos por partes y Dos reglas)', quietos.every(n => n === 0), quietos.join(', '));
+      ok('Sin bucles: con la pantalla quieta no cambia nada en 2 s (Contar, ¿Quién es?, Dibujos por partes, Dos reglas y Problemas)', quietos.every(n => n === 0), quietos.join(', '));
       // pasos breves y voz
       for (let k = 0; k < 15; k++) { await p.evaluate(() => { PENSAR.nvCt.elegir(7); go('contar'); }); await p.waitForTimeout(400); await sinIntro(p); await p.waitForTimeout(300);
         if (await p.evaluate(() => LecturaPensar.pasos(document.querySelector('#ctTexto').textContent.trim()).length >= 2)) break; }

@@ -1,0 +1,112 @@
+/* ===== 6.ª entrega: Problemas (Contar avanzado) =====
+   Norma de lectura de Amaia (D-038): MAYÚSCULAS, 16 px o más (los mensajes, 22–30 px), números en cifra, dibujo o voz al
+   lado. Si no cabe, se reorganiza (tarjetas en dos filas, columnas en horizontal); la letra no se reduce.
+   Usa de retos.css: la lista (.reLista, .reCarta…), el mensaje con altavoz (.rtTexto), .rtCap y .rtBtn. */
+.pbLista{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pb .pbWrap{gap:8px;padding:4px 10px 26px}
+/* la historia: tarjetas con número, dibujo y palabra; flechas entre ellas */
+.pbHist{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:6px 0;width:100%;max-width:720px}
+.pbCarta{width:var(--c,96px);min-height:calc(var(--c,96px) * 1.1);border:none;border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;cursor:pointer;color:#4a3a5c;transition:transform .25s,box-shadow .25s}
+.pbNum{font:900 clamp(30px,calc(var(--c,96px) * .36),46px)/1 ui-rounded,system-ui,sans-serif;color:#4a3a5c}
+.pbCarta.mas{background:#e6ffe9}.pbCarta.mas .pbNum{color:#1d7a4f}
+.pbCarta.menos{background:#ffe8ea}.pbCarta.menos .pbNum{color:#b4232f}
+.pbCarta.preg{background:#faf6ff;box-shadow:0 0 0 3px #a083ff inset,var(--shadow)}.pbCarta.preg .pbNum{color:#5b3fd6}
+.pbCarta .rtCap{font-size:16px;line-height:1.05;letter-spacing:0}
+.pbCarta.mira{box-shadow:0 0 0 5px #ffb84d,var(--shadow);transform:scale(1.06);animation:pista 1s infinite}
+.pbDibs{display:flex;align-items:center;justify-content:center;gap:2px}
+.pbDib{display:block;width:calc(var(--c,96px) * .42);height:calc(var(--c,96px) * .42)}
+.pbDibs.n2 .pbDib{width:calc(var(--c,96px) * .36);height:calc(var(--c,96px) * .36)}
+.pbDib svg{width:100%;height:100%;display:block;pointer-events:none}
+.pbFl{width:18px;flex:0 0 18px;align-self:center;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M4 3l11 9-11 9' fill='none' stroke='%23a083ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pbNota{align-self:center;min-width:56px;height:56px;border-radius:50%;background:#fff6d3;box-shadow:0 0 0 4px #ffb84d;display:flex;align-items:center;justify-content:center;animation:pnLlega .5s ease-out both}
+.pbNota b{font:900 30px/1 ui-rounded,system-ui,sans-serif;color:#4a3a5c}
+/* la mesa: los dibujos para contar, repartir, agrupar o emparejar tocando */
+.pbMesa{flex:1;min-height:120px;width:100%;max-width:760px;background:#fff9f2;border-radius:24px;box-shadow:var(--shadow);padding:10px;box-sizing:border-box;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:10px}
+.pbMesa[hidden]{display:none}
+.pbO{position:relative;width:var(--o,56px);height:var(--o,56px);display:inline-block;flex:0 0 auto;border-radius:22%}
+.pbO svg{width:100%;height:100%;display:block;pointer-events:none}
+.pbCaja{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 0 0 3px #ffd9a8 inset;max-width:100%}
+.pbCaja.llegan{box-shadow:0 0 0 3px #5fd39b inset}
+.pbMas{font:900 34px ui-rounded,system-ui,sans-serif;color:#1d7a4f}
+.pbO.cnt{cursor:pointer}.pbO.contado{background:#fff2b8}
+.pbO b{position:absolute;top:-6px;right:-6px;background:var(--purple);color:#fff;font:900 18px/30px ui-rounded,system-ui,sans-serif;border-radius:50%;width:30px;height:30px;text-align:center;z-index:2}
+.pbO.sevan{opacity:.3;cursor:default}
+.pbO.sevan:after{content:'';position:absolute;inset:8%;background:linear-gradient(45deg,transparent 44%,#e5484d 44% 56%,transparent 56%)}
+.pbO.llega{animation:pnLlega .7s ease-out both}
+/* repartir */
+.pbMesa.reparto{flex-direction:column;flex-wrap:nowrap}
+.pbMonton:empty{display:none}
+.pbMonton{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:var(--o,56px);padding:4px 10px;border-radius:18px;background:#fff6d3}
+.pbPlatos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pbReset{min-width:0;padding:4px 10px 6px;align-self:center}.pbReset svg{width:34px;height:34px}
+.pbPlato{position:relative;width:max(72px,calc(var(--o,56px) * 2.6));min-height:max(48px,calc(var(--o,56px) * 1.6));border:none;background:none;padding:0;cursor:pointer}
+.pbPlato>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pbEn{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;min-height:max(48px,calc(var(--o,56px) * 1.6));padding:8% 14%}
+.pbEn .pbO{width:calc(var(--o,56px) * .62);height:calc(var(--o,56px) * .62);pointer-events:none}
+/* grupos: cada grupo de un color */
+.pbSueltos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pbG{border:none;background:#fff;box-shadow:var(--shadow);padding:calc(var(--o,56px) * .1);cursor:pointer;min-width:44px;min-height:44px}
+.pbG.g0{box-shadow:0 0 0 4px #a083ff}.pbG.g1{box-shadow:0 0 0 4px #3d8fd1}.pbG.g2{box-shadow:0 0 0 4px #2b9a66}.pbG.g3{box-shadow:0 0 0 4px #e0802a}
+.pbG.g4{box-shadow:0 0 0 4px #d6457a}.pbG.g5{box-shadow:0 0 0 4px #8a6d00}.pbG.g6{box-shadow:0 0 0 4px #4a3a5c}
+.pbG.g0{background:#efe6ff}.pbG.g1{background:#e6f6ff}.pbG.g2{background:#e6ffe9}.pbG.g3{background:#fff0e0}.pbG.g4{background:#ffe8f1}.pbG.g5{background:#fff6d3}.pbG.g6{background:#eeeaf2}
+/* emparejar: cada uno con sus huecos */
+.pbDuenos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pbDueno{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border-radius:16px;padding:4px;box-shadow:var(--shadow)}
+.pbDueno>.pbDib{width:var(--o,56px);height:var(--o,56px)}
+.pbHuecos{display:flex;gap:2px}
+.pbHue{width:calc(var(--o,56px) * .62);height:calc(var(--o,56px) * .62);border-radius:50%;border:3px dashed #a083ff;box-sizing:border-box;display:block}
+.pbHue.lleno{border:none}.pbHue svg{width:100%;height:100%;display:block}
+.pbAparte{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px 10px;border-radius:18px;background:#fff6d3;box-shadow:0 0 0 3px #ffb84d inset}
+/* abajo: el mensaje, las respuestas y la solución */
+.pbAbajo{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:620px}
+.pbOpts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pbOpts:empty{display:none}
+.pbOpt{min-width:72px;height:72px;padding:0 10px;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.pbOpt .num{font:900 44px/1 ui-rounded,system-ui,sans-serif;color:#4a3a5c}
+.pbOpt.ok{background:#d9ffe4;box-shadow:0 0 0 6px var(--green) inset;animation:pop .4s}
+.pbOpt.no{animation:shake .45s;background:#ffe3e3}
+.pbOpt.fuera{opacity:.35;pointer-events:none}
+.pbSF{height:auto;min-width:120px;padding:6px 12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pbSF svg{width:52px;height:52px;display:block;pointer-events:none}
+.pbSol{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pbSol[hidden]{display:none}
+.pbSol span{background:#e6ffe9;border-radius:16px;padding:6px 14px;font:900 24px/1.15 ui-rounded,system-ui,sans-serif;color:#1d5b3f;box-shadow:0 0 0 3px #5fd39b inset}
+#pbOtro[hidden]{display:none}
+#pbPista:disabled{opacity:.35}
+#pbPista.ofrece{animation:pista 1s 3}
+.pnChip.sugerido{box-shadow:0 0 0 4px #ffb84d;animation:pista 1s 4}
+/* iPhone en horizontal: historia y mesa a la izquierda; mensaje, respuestas y botones a la derecha */
+@media (orientation:landscape) and (max-height:600px){
+  .pb .pbWrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,30vw,300px);grid-template-rows:auto 1fr;align-items:center;gap:6px 12px;padding:2px 12px 22px}
+  .pbHist{grid-column:1;grid-row:1}
+  .pbMesa{grid-column:1;grid-row:2;height:100%;min-height:0}
+  .pbAbajo{grid-column:2;grid-row:1/3;align-self:center}
+  .pbOpts{display:grid;grid-template-columns:repeat(2,auto);gap:8px}
+  .pbOpts.sf{grid-template-columns:repeat(2,auto)}
+  .pbSF{min-width:96px}
+  .pbCarta{min-height:0}
+  /* repartir: el montón a la izquierda y los platos a la derecha (no caben uno encima de otro) */
+  .pbMesa.reparto{flex-direction:row;flex-wrap:nowrap}
+  .pbMonton{max-width:38%;align-self:center}
+  .pbPlatos{flex:1;min-width:0}
+  .pbSol span{font-size:22px}
+  /* la lista: 2 columnas; cada tarjeta en una fila (dibujo y nombre a la izquierda, niveles a la derecha) */
+  #pbLista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:6px 12px 26px}
+  #pbLista .reCarta{flex-direction:row;align-items:center;padding:8px;gap:8px}
+  #pbLista .reAbrir{flex:1;min-width:0;flex-direction:row;justify-content:flex-start;text-align:left;font-size:20px;padding:6px 8px;gap:8px}
+  #pbLista .reAbrir svg{width:48px;height:48px}
+  #pbLista .reNiv{gap:6px}
+}
+/* iPhone pequeño (375 × 667) en vertical: respuestas algo menores (siguen por encima de 44 px) */
+@media (orientation:portrait) and (max-height:700px){
+  .pbOpt{min-width:64px;height:64px}.pbOpt .num{font-size:40px}
+  .pb .pbWrap{gap:5px;padding-bottom:20px}
+  .pbMesa{min-height:96px}
+  .pbSol span{font-size:20px;padding:4px 10px}
+  #pbOtro{flex-direction:row;gap:8px;padding:4px 14px}#pbOtro svg{width:36px;height:36px}
+  /* la lista: las 4 tarjetas a la vista sin desplazar */
+  #pbLista{gap:10px;padding:6px 14px 26px}
+  #pbLista .reCarta{padding:8px;gap:6px}
+  #pbLista .reAbrir{padding:4px 10px;font-size:20px}
+  #pbLista .reAbrir svg{width:48px;height:48px}
+}

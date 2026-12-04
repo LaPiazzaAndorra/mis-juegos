@@ -44,7 +44,7 @@ const clic = (p, sel) => p.click(sel, { force: true });
     const { c, p } = await pagina(b);
     await p.evaluate(() => go('m-think')); await p.waitForTimeout(300);
     const mt = await p.$$eval('#m-think .big', x => x.map(e => e.lastChild.textContent.trim()));
-    ok('Menú Pensar: lo de antes igual y, al final, «RETOS»', mt.join('|') === 'Memoria|Contar|¿Qué sigue?|Sombras|El diferente|¿Quién es?|RETOS', mt.join('|'));
+    ok('Menú Pensar: lo de antes igual y, después, «RETOS» (y luego «PROBLEMAS», ver prueba-problemas.js)', mt.join('|').startsWith('Memoria|Contar|¿Qué sigue?|Sombras|El diferente|¿Quién es?|RETOS'), mt.join('|'));
     await p.click('#m-think [data-go="retos"]'); await p.waitForTimeout(500);
     const li = await p.evaluate(() => ({ cartas: document.querySelectorAll('.reCarta').length, chips: [...document.querySelectorAll('.reCarta')].map(c => c.querySelectorAll('.pnChip').length).join(), emoji: /\p{Extended_Pictographic}/u.test(document.querySelector('#reLista').textContent) }));
     ok('Tres retos, cada uno con sus niveles a la vista (3, 4 y 4), sin emojis', li.cartas === 3 && li.chips === '3,4,4' && !li.emoji, JSON.stringify(li));

@@ -28,6 +28,7 @@ EXTRA = (f'\n<link rel="stylesheet" href="{COMUN}lectura.css">\n<script src="{CO
          f'\n<script src="{CARPETA}pensar.js"></script>\n<script src="{CARPETA}figuras.js"></script>\n<script src="{CARPETA}pensar2.js"></script>\n<script src="{CARPETA}repasar.js"></script>'
          f'\n<link rel="stylesheet" href="{CARPETA}etapas.css">\n<script src="{CARPETA}ilustraciones.js"></script>\n<script src="{CARPETA}etapas.js"></script>\n<script src="{CARPETA}quien.js"></script>'
          f'\n<link rel="stylesheet" href="{CARPETA}retos.css">\n<script src="{CARPETA}retos.js"></script>'
+         f'\n<link rel="stylesheet" href="{CARPETA}problemas.css">\n<script src="{CARPETA}problemas.js"></script>'
          f'\n<link rel="stylesheet" href="{CARPETA}lectura-pensar.css">\n<script src="{CARPETA}lectura-pensar.js"></script>')
 
 if __name__ == '__main__':
