@@ -432,7 +432,7 @@ iPhone de verdad ni con Amaia.
 
 ### Cómo probarla en el iPhone
 
-Enlace fijo: en el commit siguiente (abajo, en «Cómo probarla en el iPhone»).
+Enlace fijo (commit `8cfb750`): <https://raw.githack.com/LaPiazzaAndorra/mis-juegos/8cfb7504c2e4f376dc49f3773cf11925c551e34e/docs/propuestas/pensar-2026-11-04/index.html>
 1. **Pensar → PROBLEMAS** → elegir un tipo y un nivel alto directamente (por ejemplo, Dos pasos, nivel 3).
 2. Equivocarse a propósito: no debe dar ninguna pista; a la segunda, la 💡 parpadea.
 3. Tocar la 💡 tres veces: qué mirar → el primer resultado → los dibujos.
@@ -793,7 +793,10 @@ Enlace fijo de la 2.ª entrega (commit `cf80691`): <https://raw.githack.com/LaPi
 
 Enlace fijo de la 3.ª entrega (commit `9ca48f1`): <https://raw.githack.com/LaPiazzaAndorra/mis-juegos/9ca48f1f5194320b73131de8848704378dffd551/docs/propuestas/pensar-2026-11-04/index.html>
 
-**Versión única con la capa común (la que hay que probar ahora), commit `1821923`** (capa de `4dd3a80`):
+**6.ª entrega, Problemas (la que hay que probar ahora), commit `8cfb750`:** <https://raw.githack.com/LaPiazzaAndorra/mis-juegos/8cfb7504c2e4f376dc49f3773cf11925c551e34e/docs/propuestas/pensar-2026-11-04/index.html>
+Pasos: ver «6.ª entrega» → «Cómo probarla en el iPhone». Incluye todo lo demás, igual que lo publicado.
+
+**Versión única con la capa común (publicada el 16/11), commit `1821923`** (capa de `4dd3a80`):
 <https://raw.githack.com/LaPiazzaAndorra/mis-juegos/18219239c21c3197a90a2b5de41bf6a99886f11d/docs/propuestas/pensar-2026-11-04/index.html>
 
 La de `013e094` (capa de `f3005ce`, con el bucle) queda solo como historia.

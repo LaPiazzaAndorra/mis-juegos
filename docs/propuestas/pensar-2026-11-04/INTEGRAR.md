@@ -18,7 +18,7 @@ quedan solo como historia; **no se integran por separado**.
 | 3.ª · Repasar | | Probada el 15/11: se ve bien, pero demasiado básica; **no aprobada**. |
 | 4.ª · Dibujos por partes y ¿Quién es? | | Funciona, pero sigue siendo fácil; **no aprobada**. |
 | 5.ª · Retos (Detective, Dos reglas, ¿Qué cambió?) | Niveles avanzados | Publicados con la versión única (16/11); **pendiente de probarlos con Amaia**. |
-| **6.ª · Problemas** (Contar avanzado: dos pasos, repartir, grupos, ¿falta o sobra?) | 4 tipos × 4 niveles, ayudas solo con la 💡 | **Nueva (04/12/2026), sin aprobar.** Copia aislada; commit y enlace en `LEEME.md` («6.ª entrega»). No integrar hasta que la propietaria la apruebe. |
+| **6.ª · Problemas** (Contar avanzado: dos pasos, repartir, grupos, ¿falta o sobra?) | 4 tipos × 4 niveles, ayudas solo con la 💡 | **Nueva (04/12/2026), sin aprobar.** Copia aislada, commit `8cfb750`; enlace en `LEEME.md` («6.ª entrega»). No integrar hasta que la propietaria la apruebe. |
 | **Versión única** · todas + D-038 + capa común | | **Commit `1821923`** (capa común de `4dd3a80`); **publicada** por `avatar-creador` el 16/11 (`main` `bd8dcbb`). El enlace, en `LEEME.md` («Versión única con la capa común»). **Pendiente de la prueba en el iPhone.** No publicar. Sustituye a `d0c9df5`. |
 
 Cuando la propietaria apruebe, se puede integrar **todo** o **solo lo aprobado** (ver «Si solo se aprueba una parte»).
