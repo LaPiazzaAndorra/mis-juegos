@@ -58,6 +58,14 @@ no cambian ningún archivo del juego ni de otras carpetas y cargan sus archivos 
   cambia la publicación (cada archivo se comprueba con su huella). Al Chat 2 se le ha pedido confirmar que `bcb9f4d` es su
   última entrega y los archivos exactos.
 
+## Cocina y baño de Mi Mundo (04/12/2026, D-041, sin publicar)
+
+- Copia aislada `docs/propuestas/prueba-cocina-bano-2026-12-04/` en `avatar-creador` (datos `cob1:`).
+- Parte de la prueba conjunta (lo publicado en `main` `90f78b8`) y solo cambia Mi Mundo: no toca Pensar ni la capa de lectura.
+- `juegos-pensar` no tiene que hacer nada.
+- Al publicarla se usará `--con-mimundo docs/propuestas/prueba-cocina-bano-2026-12-04/mimundo`, una vez lleguen las
+  ilustraciones y se quite la maqueta.
+
 ## Prueba conjunta (16/11/2026, sin publicar)
 
 - `juegos-pensar` (`1821923`/`bcb9f4d`) ya carga la capa común de `4dd3a80` sin cambios (después de `logros.js`). Sus

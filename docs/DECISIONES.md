@@ -1,5 +1,35 @@
 # Registro de decisiones
 
+## D-041 · Cocina y baño de Mi Mundo: hambre, higiene y ganas de ir al baño, sin posturas nuevas · 04/12/2026
+- **Petición de la propietaria:** «Seguimos con la cocina y el baño de Mi Mundo para atender hambre, higiene y ganas de ir al
+  baño. Prepara la distribución, las interacciones y los prompts de las ilustraciones necesarias, con el mismo estilo de la
+  habitación y el salón. Las necesidades nuevas se activarán cuando puedan atenderse. Textos infantiles en MAYÚSCULAS, cortos
+  y claros. Trabaja en una copia aislada sin publicar todavía.»
+- **Copia aislada:** `docs/propuestas/prueba-cocina-bano-2026-12-04/` (datos `cob1:`, «PRUEBA COCINA»). Es lo publicado en
+  `main` `90f78b8` y solo cambia Mi Mundo. No se publica.
+- **Habitaciones de la casa:** dentro de 🏠, botones SALÓN · COCINA · BAÑO en la bandeja, fuera de la escena.
+  - Cada habitación tiene su clave: `mm_cocina` y `mm_bano`.
+  - La última elegida se guarda en `mm_casa`.
+  - Una habitación solo aparece si su fondo tiene dibujo.
+- **Sin posturas nuevas de la muñeca** (cambia la propuesta del 15/11, que pedía «en la bañera» y «lavándose las manos»):
+  - comer: de pie junto a la mesa, la comida pasa por tres dibujos (lleno, a medias, terminado);
+  - bañera y váter: con cortina, y mientras está cerrada no se ve a la muñeca;
+  - lavabo: de pie delante, con burbujas del juego.
+
+  Así no se toca la muñeca de D-012/D-013. Las posturas quedan como mejora opcional.
+- **Las necesidades se activan solas cuando pueden atenderse:** hace falta el fondo de su habitación y al menos un objeto
+  con dibujo para atenderlas. Sin dibujos están inactivas y Mi Mundo es igual al publicado. Las reglas son las de D-037.
+- **Dibujos de maqueta:**
+  - formas planas con el mismo nombre que tendrá cada ilustración, para probar la distribución y las interacciones antes de
+    encargar el arte;
+  - llevan la etiqueta «MAQUETA · DIBUJOS PROVISIONALES»;
+  - nunca se publican ni entran en `arte/originales/`;
+  - cada ilustración de verdad sustituye a la suya por el nombre.
+- **Ilustraciones:** 27 imágenes (2 fondos y 25 piezas), con sus mensajes en `PROMPTS.md`: mismo estilo, cámara y luz que el
+  salón. Las piezas con estados se dibujan con el mismo lienzo.
+- **Datos:** claves nuevas `mm_cocina`, `mm_bano` y `mm_casa`, solo en la copia (con `cob1:`). Ninguna clave existente
+  cambia.
+
 ## D-040 · La app comprueba cada archivo, no solo el número de versión · 16/11/2026
 - **Lo que vio la propietaria:** la app instalada decía «Versión del juego: 08d0743115d0» (`main` `bd8dcbb`), pero los juegos
   de Pensar eran los antiguos.

@@ -1,5 +1,45 @@
 # Registro de cambios
 
+### 2026-12-04 — D-041: cocina y baño de Mi Mundo en una copia aislada (maqueta, interacciones y prompts)
+
+- **Solicitado por:** la propietaria («Seguimos con la cocina y el baño de Mi Mundo para atender hambre, higiene y ganas de
+  ir al baño. Prepara la distribución, las interacciones y los prompts de las ilustraciones necesarias… Trabaja en una copia
+  aislada sin publicar todavía.»)
+- **Rama y commit:** `avatar-creador`, este commit. El anterior es `f9bcb43` (documentación de D-040).
+- **Estado:** en prueba. Copia aislada, sin publicar.
+- **Cambios:**
+  - copia `docs/propuestas/prueba-cocina-bano-2026-12-04/` (lo publicado + Mi Mundo con Salón · Cocina · Baño);
+  - comer en tres bocados, nevera con elección de comida, frutero, horno y fregadero;
+  - váter y bañera con cortina, lavabo y toalla;
+  - hambre, higiene e ir al baño, activas solo cuando se pueden atender;
+  - dibujos de maqueta provisionales;
+  - `PROMPTS.md` con los mensajes de las 27 ilustraciones;
+  - `LEEME.md` con la distribución, las interacciones y las capturas.
+- **Archivos:**
+  - `docs/propuestas/prueba-cocina-bano-2026-12-04/`:
+    - `mimundo/` (catálogo, motor, estilos, medidas, `maqueta/`);
+    - `index.html`, `aislamiento.js`, `manifest.json`, `progreso.js`, `logros.js`;
+    - `preparar_copia.py`, `preparar_maqueta.py`, `prueba-cocina-bano.js`;
+    - `capturas/`, `LEEME.md`, `PROMPTS.md`;
+  - documentación (DECISIONES, ESTADO_ACTUAL, MANUAL_PROYECTO, HOJA_DE_RUTA, ARQUITECTURA_Y_DATOS, COORDINACION_RAMAS,
+    `docs/propuestas/LEEME.md`, la propuesta del 15/11).
+  - Corregido en ARQUITECTURA_Y_DATOS: `mm_salon`, `mm_necesidades` y `mm_ciclo` ya están en `main` desde D-039.
+- **Datos guardados afectados:** solo en la copia, con el prefijo `cob1:`: claves nuevas `mm_cocina`, `mm_bano` y `mm_casa`
+  (con `mm_`, entran en la copia de seguridad). Nada cambia en el juego de Amaia.
+- **Pruebas y evidencia** (Chromium con toques reales por CDP y WebKit en Linux):
+  - `prueba-cocina-bano.js` 22/22;
+  - prueba táctil sobre la copia 14/14;
+  - `prueba-lectura.js` 16/16;
+  - WebKit: salón, frutero, váter y bañera responden, sin errores;
+  - capturas en la carpeta `capturas/`;
+  - **sin probar en el iPhone ni en el iPad reales.**
+- **Riesgos conocidos y pendiente:**
+  - revisión de la propietaria en el iPhone (versión de pruebas);
+  - generar y preparar las 27 ilustraciones (recorte común para los estados);
+  - probar con el arte de verdad.
+- **¿`main` intacta?:** sí, `90f78b8` (comprobado con `git ls-remote origin`).
+- **Cómo revertir:** `git revert` de este commit; la copia es independiente y no toca nada del juego.
+
 ### 2026-11-16 — D-040 publicada en main (`90f78b8`, versión 386dd1333d57)
 
 - **Autorizado por:** la propietaria («Autorizo subir a main la corrección D-040, versión 386dd1333d57, conservando todos

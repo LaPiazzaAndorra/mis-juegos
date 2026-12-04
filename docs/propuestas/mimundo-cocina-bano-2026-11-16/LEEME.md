@@ -1,5 +1,7 @@
 # Mi Mundo · cocina y baño: propuesta para hambre, higiene y ganas de ir al baño (D-037, 2.ª entrega) · 15/11/2026
 
+> **04/12/2026 (D-041):** continúa en la copia aislada [`../prueba-cocina-bano-2026-12-04/`](../prueba-cocina-bano-2026-12-04/LEEME.md), que ya funciona con dibujos de maqueta **sin posturas nuevas** (bañera con cortina) y tiene los mensajes de las ilustraciones en `PROMPTS.md`.
+
 **Solo propuesta, pendiente de aprobación.** Nada de esto está programado ni activo. En la copia de cuidar
 (`../prueba-cuidar-2026-11-15/`), las tres necesidades ya están definidas en el catálogo como **pendientes**, así que siguen
 inactivas aunque llegue el arte. Se activarán cuando su espacio, sus objetos y su acción estén ilustrados, programados,
