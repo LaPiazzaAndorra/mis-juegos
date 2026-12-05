@@ -1,5 +1,10 @@
 # Mi Mundo · cocina y baño: mensajes para generar las ilustraciones (D-041 · 04/12/2026)
 
+> **05/12/2026: primero, las dos imágenes completas.** Antes de generar estas piezas separadas se crea una imagen completa de
+> la cocina y otra del baño, y se revisan con la propietaria: [`imagenes-completas/LEEME.md`](imagenes-completas/LEEME.md).
+> Cuando estén aprobadas, se adjuntan a cada mensaje de esta página («con exactamente el mismo estilo y colores que esta
+> cocina o este baño»).
+
 Son **27 imágenes**: 2 fondos y 25 piezas. Cada una sustituye, **con el mismo nombre**, al dibujo provisional de maqueta que
 se ve en la copia aislada (`mimundo/maqueta/`). La copia ya funciona entera con la maqueta. Al llegar las ilustraciones de
 verdad solo cambian los dibujos: ni la distribución ni las interacciones.

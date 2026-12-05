@@ -1,5 +1,9 @@
 # Mi Mundo · cocina y baño: copia aislada (D-041 · 04/12/2026)
 
+**05/12/2026:** la propietaria aprueba en general el funcionamiento («La prueba de cocina y baño está bien»), sin dar por
+revisados todos los casos. Las ilustraciones definitivas quedan pendientes. El paso siguiente es una imagen completa de cada
+habitación, para revisarla antes de generar las piezas: [`imagenes-completas/LEEME.md`](imagenes-completas/LEEME.md).
+
 **Copia de pruebas, sin publicar.** No es el juego de Amaia:
 - sus datos llevan el prefijo `cob1:`;
 - se ve la etiqueta «PRUEBA COCINA».
@@ -175,10 +179,13 @@ app de Amaia).
 
 ## Qué falta
 
-1. Que la propietaria revise en el iPhone la distribución y las interacciones, con la maqueta.
-2. Generar las 27 ilustraciones (`PROMPTS.md`) y prepararlas: recorte común para los estados, comprobador y revisión visual.
-3. Probar con el arte de verdad: iPhone, guardar y reabrir, copia de seguridad, sin conexión.
-4. Solo entonces, con aprobación expresa, integrarlo en el juego publicado.
+1. ~~Que la propietaria revise la distribución y las interacciones con la maqueta~~: **aprobado en general** el 05/12, sin
+   dar por revisados todos los casos.
+2. Generar y revisar una imagen completa de la cocina y otra del baño (`imagenes-completas/LEEME.md`).
+3. Con esas imágenes aprobadas, generar las 27 piezas (`PROMPTS.md`) y prepararlas: recorte común para los estados,
+   comprobador y revisión visual.
+4. Probar con el arte de verdad: iPhone, guardar y reabrir, copia de seguridad, sin conexión.
+5. Solo entonces, con aprobación expresa, integrarlo en el juego publicado.
 
    Habrá que:
    - añadir los archivos a `sw.js` y subir su versión;

@@ -29,6 +29,18 @@
   salón. Las piezas con estados se dibujan con el mismo lienzo.
 - **Datos:** claves nuevas `mm_cocina`, `mm_bano` y `mm_casa`, solo en la copia (con `cob1:`). Ninguna clave existente
   cambia.
+- **05/12/2026: aprobación general del funcionamiento.** La propietaria: «Queda aprobada la mecánica de la cocina y el baño.
+  Las ilustraciones definitivas quedan pendientes» y «La prueba de cocina y baño está bien. Registra mi aprobación general
+  del funcionamiento, sin dar por revisados todos los casos. Pásame los prompts para crear primero una imagen completa de la
+  cocina y otra del baño… Revisaremos esas dos imágenes antes de generar las piezas separadas. No publiques todavía.»
+  - **Aprobado en general:** las habitaciones de la casa, la distribución y las interacciones. No se dan por revisados todos
+    los casos.
+  - **Orden del arte:**
+    1. primero, una imagen completa de cada habitación (`imagenes-completas/LEEME.md`, con el salón aprobado como
+       referencia de estilo y la maqueta solo como distribución);
+    2. se revisan;
+    3. después, las piezas separadas (`PROMPTS.md`), a partir de esas imágenes.
+  - Sin publicar.
 
 ## D-040 · La app comprueba cada archivo, no solo el número de versión · 16/11/2026
 - **Lo que vio la propietaria:** la app instalada decía «Versión del juego: 08d0743115d0» (`main` `bd8dcbb`), pero los juegos

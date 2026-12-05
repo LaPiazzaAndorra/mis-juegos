@@ -1,5 +1,31 @@
 # Registro de cambios
 
+### 2026-12-05 — D-041: aprobación general de la cocina y el baño; prompts de las dos imágenes completas
+
+- **Solicitado por:** la propietaria («La prueba de cocina y baño está bien. Registra mi aprobación general del
+  funcionamiento, sin dar por revisados todos los casos. Pásame los prompts para crear primero una imagen completa de la
+  cocina y otra del baño, con el estilo de la habitación y el salón aprobados. Revisaremos esas dos imágenes antes de generar
+  las piezas separadas. No publiques todavía.»)
+- **Rama y commit:** `avatar-creador`, este commit. El anterior es `fa4c544`.
+- **Estado:** mecánica aprobada en general; ilustraciones pendientes; sin publicar.
+- **Cambios:**
+  - `docs/propuestas/prueba-cocina-bano-2026-12-04/imagenes-completas/`:
+    - `LEEME.md` con los dos mensajes y qué se revisará;
+    - `referencia-estilo-salon.jpg`, el salón aprobado montado con sus piezas;
+    - `referencia-distribucion-cocina.png` y `referencia-distribucion-bano.png`, la escena entera de 1536 × 1024 con la
+      maqueta, sin muñeca;
+  - nota en `PROMPTS.md` y en el `LEEME.md` de la copia;
+  - la aprobación, registrada en D-041, ESTADO_ACTUAL, MANUAL_PROYECTO, HOJA_DE_RUTA y `docs/propuestas/LEEME.md`.
+- **Archivos:** solo documentación e imágenes de referencia. El juego y la copia no cambian.
+- **Datos guardados afectados:** ninguno.
+- **Pruebas y evidencia:** las referencias se generan con el mismo motor de la copia (Chromium, sin errores). No cambia
+  código. **Sin probar en el iPhone real.**
+- **Riesgos conocidos y pendiente:**
+  - generar y revisar las dos imágenes completas;
+  - después, las 27 piezas.
+- **¿`main` intacta?:** sí, `90f78b8` (comprobado con `git ls-remote origin`).
+- **Cómo revertir:** `git revert` de este commit.
+
 ### 2026-12-04 — D-041: cocina y baño de Mi Mundo en una copia aislada (maqueta, interacciones y prompts)
 
 - **Solicitado por:** la propietaria («Seguimos con la cocina y el baño de Mi Mundo para atender hambre, higiene y ganas de

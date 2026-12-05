@@ -281,14 +281,14 @@ las misiones). Pruebas en Chromium: `prueba-lectura.js` 16/16 en tres tamaños d
 `juegos-pensar`. Pendiente de la revisión de la propietaria; **sin probar en el iPhone ni en el iPad reales**. Enlace:
 <https://raw.githack.com/LaPiazzaAndorra/mis-juegos/avatar-creador/docs/propuestas/prueba-cuidar-2026-11-15/index.html>.
 
-**Cocina y baño de Mi Mundo (04/12, D-041): en una copia aislada, sin publicar.**
+**Cocina y baño de Mi Mundo (04/12, D-041): en una copia aislada, sin publicar.** **05/12: funcionamiento aprobado en general** por la propietaria, sin dar por revisados todos los casos. Siguiente paso: una imagen completa de cada habitación para revisarla (`imagenes-completas/LEEME.md`) antes de las piezas.
 `docs/propuestas/prueba-cocina-bano-2026-12-04/` (datos `cob1:`) es lo publicado con Mi Mundo ampliado: SALÓN · COCINA · BAÑO.
 - Hambre, higiene e ir al baño se atienden sin posturas nuevas (comida en tres dibujos, cortina en la bañera y el váter,
   burbujas en el lavabo).
 - Solo se activan cuando hay dibujos para atenderlas.
 - Usa **dibujos de maqueta** provisionales. Los mensajes de las 27 ilustraciones están en su `PROMPTS.md`.
 - Pruebas en Chromium y WebKit: 22/22, 14/14 y 16/16; **sin probar en el iPhone ni en el iPad reales**.
-- Pendiente: revisión de la propietaria y las ilustraciones.
+- Pendiente: las dos imágenes completas y, después, las 27 piezas.
 
 Enlace: <https://raw.githack.com/LaPiazzaAndorra/mis-juegos/avatar-creador/docs/propuestas/prueba-cocina-bano-2026-12-04/index.html>.
 
@@ -477,7 +477,7 @@ históricos, no pruebas ejecutadas en esta sesión. Ojos verdes: mencionados por
 pero no encontrados en los originales ni en el catálogo premium de `2dc61c7`; no se dan por
 perdidos ni se rehacen sin localizar antes su fuente.
 
-**Última actualización:** 04/12/2026 (D-041: cocina y baño de Mi Mundo en una copia aislada con maqueta, interacciones y prompts; sin publicar). Antes, 16/11/2026 (D-040: la app comprueba cada archivo) · **Rama:** `avatar-creador` ·
+**Última actualización:** 05/12/2026 (D-041: mecánica de la cocina y el baño aprobada en general; prompts de una imagen completa de cada habitación; sin publicar). Antes, 04/12/2026 (D-041: la copia aislada). Antes, 16/11/2026 (D-040: la app comprueba cada archivo) · **Rama:** `avatar-creador` ·
 **Último commit funcional:** el de la entrada más reciente de `docs/REGISTRO_CAMBIOS.md`, probado solo en simulación ·
 **`main`:** `90f78b8` (16/11/2026, D-040, versión `386dd1333d57`: Pensar + Mi Mundo + norma de lectura, con cada archivo
 comprobado); antes `bd8dcbb` (D-039, `08d0743115d0`); versiones anteriores en las ramas `version-anterior-2026-11-16` (`021c67e`),
